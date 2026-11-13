@@ -145,7 +145,7 @@ class Collection:
 		var snake_case_name: String = item_name.to_snake_case()
 
 		if snake_case_name in items:
-			push_error(snake_case_name, "already exist in ", self)
+			push_error(snake_case_name, " already exist in ", self)
 			return
 
 		items[snake_case_name] = item
@@ -157,7 +157,7 @@ class Collection:
 		var item: Resource = items.get(snake_case_name)
 
 		if item == null:
-			push_error(snake_case_name, "doesn't exist in ", self)
+			push_error(snake_case_name, " doesn't exist in ", self)
 
 		return item
 

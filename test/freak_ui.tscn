@@ -108,5 +108,14 @@ preset = ExtResource("3_15bg5")
 start_closed = true
 metadata/_custom_type_script = "uid://rxwty6cd03ab"
 
+[node name="Fade" type="ColorRect" parent="." unique_id=1128006914]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Menu/play2" to="." method="_on_play_2_pressed"]

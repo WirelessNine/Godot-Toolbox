@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TweenPreset" format=3 uid="uid://cjs4aqgw4e41h"]
+
+[ext_resource type="Script" uid="uid://cdo6h5x4glwop" path="res://addons/ui_expansion/objects/tween/tween_preset.gd" id="1_gvnvt"]
+[ext_resource type="Script" uid="uid://ddiy46s8pndwo" path="res://addons/ui_expansion/objects/tween/tween_step.gd" id="2_4pukn"]
+
+[sub_resource type="Resource" id="Resource_0uo1f"]
+resource_name = "Alpha 0.50s"
+script = ExtResource("2_4pukn")
+tween_property = 5
+start_value = 0.0
+end_value = 1.0
+metadata/_custom_type_script = "uid://ddiy46s8pndwo"
+
+[resource]
+script = ExtResource("1_gvnvt")
+steps = Array[ExtResource("2_4pukn")]([SubResource("Resource_0uo1f")])
+show_on_start = true
+hide_on_finish = true
+metadata/_custom_type_script = "uid://cdo6h5x4glwop"

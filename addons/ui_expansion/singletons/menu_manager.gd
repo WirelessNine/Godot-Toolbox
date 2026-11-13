@@ -1,9 +1,15 @@
 extends Node
 
+##Emitted when the transition finishes playing.
+signal transition_finished
+
 var _active_menus: Dictionary[String, Menu]
 var _stack: Array[Menu]
 
 var _hud: Menu
+
+var _transition: Control
+var _transition_preset: TweenPreset
 
 var _background: Control
 var _background_parent: Node
@@ -102,6 +108,20 @@ func is_stack_empty() -> bool:
 	return _stack.is_empty()
 
 
+##Plays the transition.
+func play_transition(fade_in: bool) -> void:
+	_transition_preset.play(_transition, not fade_in)
+
+	var transition_tween: Tween = TweenPreset.get_tween(_transition)
+
+	if transition_tween == null:
+		return
+
+	await transition_tween.finished
+
+	transition_finished.emit()
+
+
 ##Sets the hud to [param new_hud].
 func set_hud(new_hud: Menu) -> void:
 	_hud = new_hud
@@ -111,6 +131,14 @@ func set_hud(new_hud: Menu) -> void:
 
 	if is_stack_empty():
 		new_hud.open()
+
+
+##Sets the transition and its preset to [param new_transition] and [param preset].
+func set_transition(new_transition: Control, preset: TweenPreset) -> void:
+	_transition = new_transition
+	_transition_preset = preset
+
+	preset.instant(new_transition, true)
 
 
 ##Sets background to [param new_background].
