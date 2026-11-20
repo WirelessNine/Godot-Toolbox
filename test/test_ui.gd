@@ -10,7 +10,7 @@ var pool: ScenePool
 
 
 func _ready() -> void:
-	pool = ScenePool.new(ScenePool.AccessMode.DYNAMIC, SLOT, grid, 8, 5)
+	pool = ScenePool.new(ScenePool.AccessMode.DYNAMIC, SLOT, grid, 8)
 
 
 func update_slot(slot: Label, value: int) -> void:
