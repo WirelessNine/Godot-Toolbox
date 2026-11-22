@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cybuxqt0owxwf"]
 
+[ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://project_template/resources/theme/default.tres" id="1_lidlo"]
 [ext_resource type="Script" uid="uid://d25onue4fgmam" path="res://test/freak_ui.gd" id="1_ud4v6"]
 [ext_resource type="Script" uid="uid://rxwty6cd03ab" path="res://addons/ui_expansion/objects/menu.gd" id="2_qn3ew"]
 [ext_resource type="Resource" uid="uid://bwhwafmbjoxqd" path="res://presets/menu_pop.tres" id="3_15bg5"]
@@ -26,6 +27,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+theme = ExtResource("1_lidlo")
 script = ExtResource("1_ud4v6")
 metadata/_edit_lock_ = true
 
@@ -79,7 +81,6 @@ offset_right = 286.0
 offset_bottom = 127.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_15bg5")
 script = ExtResource("2_qn3ew")
 preset = ExtResource("3_15bg5")
 start_closed = true
@@ -109,6 +110,7 @@ start_closed = true
 metadata/_custom_type_script = "uid://rxwty6cd03ab"
 
 [node name="Fade" type="ColorRect" parent="." unique_id=1128006914]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,6 +118,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="TabBar" type="TabBar" parent="." unique_id=1718218035]
+layout_mode = 0
+offset_right = 137.0
+offset_bottom = 40.0
+current_tab = 0
+tab_close_display_policy = 2
+tab_count = 2
+tab_0/title = "lol"
+tab_1/title = "what"
 
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Menu/play2" to="." method="_on_play_2_pressed"]

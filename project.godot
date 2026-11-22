@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 MenuManager="*uid://yt4k544va37f"
+Transition="*uid://bgwwfokimvr20"
 
 [debug]
 
@@ -41,6 +42,7 @@ enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", 
 
 folder_colors={
 "res://addons/": "yellow",
+"res://project_template/": "blue",
 "res://test/": "gray"
 }
 
@@ -50,6 +52,7 @@ folder_colors={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 
 [wireless_nine]

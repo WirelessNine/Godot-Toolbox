@@ -15,15 +15,12 @@ const FADE: TweenPreset = preload("uid://cjs4aqgw4e41h")
 func _ready() -> void:
 	MenuManager.set_hud(hud)
 	MenuManager.set_background(bg)
-	MenuManager.set_transition(fade, FADE)
+
+	Transition.set_state(true)
 
 	await get_tree().create_timer(1.0).timeout
 
-	MenuManager.play_transition(true)
-
-	await MenuManager.transition_finished
-
-	MenuManager.play_transition(false)
+	Transition.fade_out()
 
 
 func _on_play_pressed() -> void:
