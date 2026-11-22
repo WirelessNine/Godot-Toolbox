@@ -22,7 +22,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if _stack.is_empty():
 		return
 
-	if not (event is InputEventKey and event.is_pressed() and event.keycode == KEY_ESCAPE):
+	if not (event is InputEventKey and event.is_pressed()):
+		return
+
+	if not (event.keycode == KEY_ESCAPE or event.keycode == KEY_BACKSPACE):
 		return
 
 	var menu: Menu = _stack.back()

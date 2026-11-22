@@ -92,6 +92,11 @@ size_flags_vertical = 8
 action_mode = 0
 text = "PLay Animation"
 
+[node name="LineEdit" type="LineEdit" parent="Menu" unique_id=1883386901]
+layout_mode = 2
+size_flags_vertical = 0
+placeholder_text = "WHAT THE FUCKL"
+
 [node name="Menu2" type="PanelContainer" parent="." unique_id=336252858]
 custom_minimum_size = Vector2(92.77, 69.51)
 layout_mode = 0
