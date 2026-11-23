@@ -7,7 +7,7 @@ const EXTENSIONS: PackedStringArray = ["tres", "res"]
 static var _collections: Dictionary[String, Collection]
 
 
-##Creates a new [Registry.Collection] with [param name] and [param type], from [param path].
+##Creates a new [Registry.Collection] with [param name] and [param type], from [param path]. If a collection with the same name exists, it is returned instead.
 static func create_collection(name: String, type: StringName, path: String) -> Collection:
 	if not DirAccess.dir_exists_absolute(path):
 		push_error("Path: ", path, " doesn't exist")
@@ -108,12 +108,13 @@ static func _matches_class(resource: Resource, type: StringName) -> bool:
 		return true
 
 	var script: Script = resource.get_script()
+
 	return script and script.get_global_name() == type
 
 
 ##Container of resources.
 class Collection:
-	##[Array] of items stored in the collection.
+	##The list of items stored in the collection.
 	var items: Dictionary[String, Resource]
 	##The collection's name.
 	var name: String
@@ -121,6 +122,9 @@ class Collection:
 	var path: String
 	##The type of the items stored.
 	var type: StringName
+
+	##The resources that are part of the collection inside an [Array].
+	var _items_array: Array[Resource]
 
 
 	func _init(p_items: Dictionary, p_name: String, p_path: String, p_type: StringName) -> void:
@@ -138,6 +142,12 @@ class Collection:
 	##Assigns [param new_items] to [member items].
 	func assign_items(new_items: Dictionary[String, Resource]) -> void:
 		items.assign(new_items)
+		_items_array.assign(new_items.values())
+
+
+	##Returns all items in an [Array].
+	func get_items_array() -> Array[Resource]:
+		return _items_array
 
 
 	##Adds a new [param item] to [member items].
@@ -160,6 +170,11 @@ class Collection:
 			push_error(snake_case_name, " doesn't exist in ", self)
 
 		return item
+
+
+	##Returns a random item in the collection.
+	func get_random_item() -> Resource:
+		return _items_array.pick_random()
 
 
 	##Returns [code]true[/code] if an item whose file name matches [param item_name] exists.
