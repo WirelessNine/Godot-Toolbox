@@ -75,7 +75,7 @@ func remove_from_stack(menu: Menu) -> void:
 func open_menu(menu_name: String) -> void:
 	var menu: Menu = get_menu(menu_name)
 
-	if not menu == null:
+	if menu:
 		menu.open()
 
 
@@ -83,7 +83,7 @@ func open_menu(menu_name: String) -> void:
 func close_menu(menu_name: String) -> void:
 	var menu: Menu = get_menu(menu_name)
 
-	if not menu == null:
+	if menu:
 		menu.close()
 
 
@@ -93,7 +93,7 @@ func get_menu(menu_name: String) -> Menu:
 
 	var menu: Menu = _active_menus.get(converted_name)
 
-	if menu == null:
+	if not menu:
 		push_error(converted_name, " does not exist!")
 
 	return menu
@@ -117,7 +117,7 @@ func play_transition(fade_in: bool) -> void:
 
 	var transition_tween: Tween = TweenPreset.get_tween(_transition)
 
-	if transition_tween == null:
+	if not transition_tween:
 		return
 
 	await transition_tween.finished
@@ -162,10 +162,10 @@ func set_background_preset(new_preset: TweenPreset) -> void:
 ##Toggles the HUD based on [param menu].
 ##If no HUD is assigned, nothing happens.
 func toggle_hud(menu: Menu) -> void:
-	if _hud == null:
+	if not _hud:
 		return
 
-	if menu == null or not menu.close_hud:
+	if not menu or not menu.close_hud:
 		_hud.open()
 		return
 
@@ -175,10 +175,10 @@ func toggle_hud(menu: Menu) -> void:
 ##Moves the background behind [param menu].
 ##If no background is assigned, nothing happens.
 func move_background(menu: Menu) -> void:
-	if _background == null:
+	if not _background:
 		return
 
-	if menu == null or not menu.move_background:
+	if not menu or not menu.move_background:
 		_toggle_background(false)
 		return
 
@@ -202,7 +202,7 @@ func _toggle_background(visible: bool) -> void:
 	if visible == _is_background_visible:
 		return
 
-	if _background_preset == null:
+	if not _background_preset:
 		_background.visible = visible
 	else:
 		_background_preset.play(_background, not visible)

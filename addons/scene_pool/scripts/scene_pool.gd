@@ -133,8 +133,8 @@ func return_scene(scene: Node) -> void:
 	scene_returned.emit(scene)
 
 
-##Calls the [param method] for each scene in the pool, with elements from the [param items] array.[br]
-##[note]: The first parameter is the scene, and the second the item. [br]
+##For each element in [param items] and scene, calls [param method].[br]
+##[note]: The method should be of form [code]foo(scene: Node, item: Variant)[/code]. [br]
 ##[important]: This method only works for Batched access mode.
 func update_scenes(items: Array, method: Callable) -> void:
 	if not access_mode == AccessMode.BATCHED:
@@ -162,7 +162,7 @@ func update_scenes(items: Array, method: Callable) -> void:
 ##Force returns all scenes that are currently active.
 func return_all_scenes() -> void:
 	for x: Node in active.keys():
-		if not is_instance_valid(x):
+		if not x:
 			active.erase(x)
 			continue
 
@@ -174,7 +174,7 @@ func clear_pool() -> void:
 	return_all_scenes()
 
 	for x: Node in inactive:
-		if not is_instance_valid(x):
+		if not x:
 			continue
 
 		x.queue_free()

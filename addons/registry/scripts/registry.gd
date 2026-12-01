@@ -166,7 +166,7 @@ class Collection:
 		var snake_case_name: String = item_name.to_snake_case()
 		var item: Resource = items.get(snake_case_name)
 
-		if item == null:
+		if not item:
 			push_error(snake_case_name, " doesn't exist in ", self)
 
 		return item
